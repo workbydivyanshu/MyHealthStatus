@@ -1,0 +1,69 @@
+# Gradle files
+.gradle/
+build/
+bin/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log/OS Files
+*.log
+.DS_Store
+
+# Android Studio generated files and folders
+captures/
+.externalNativeBuild/
+.cxx/
+*.aab
+*.apk
+output-metadata.json
+
+# IntelliJ
+*.iml
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Keystore files
+*.jks
+*.keystore
+*.jceks
+*.p12
+*.pfx
+*.pk8
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
+gha-creds-*.json
+
+# Android Profiling
+*.hprof
+
+
+# Python files
+*.pyc
+*.pyd
+__pycache__/
+.venv/
+scripts/health_connect_export.db
+
+SPEC.md
+
+docs/superpowers/
+.claude/settings.local.json
+
+# Downloaded tooling binaries
+ktlint
+.kotlin
+.codex/
+.agents/
+.codex-remote-attachments/
+build-logic/bin/
+.artifacts/
+.codegraph/
+
+# Superpowers SDD scratch workspace
+.superpowers/
+
+.worktrees/

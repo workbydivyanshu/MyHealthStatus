@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="dashboard_no_data">No data for this day</string>
+    <string name="heart_rate_title">Heart Rate</string>
+    <string name="heart_rate_resolution_reconstructed">Reconstructed from summarized data</string>
+    <string name="back">Back</string>
+
+
+    <string name="action_dismiss">Dismiss</string>
+    <string name="accessibility_password_hide">Hide password</string>
+    <string name="accessibility_password_show">Show password</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_other">Other</string>
+    <string name="gender_prefer_not_to_say">Prefer not to say</string>
+
+
+    <string name="label_gender">Gender</string>
+    <string name="onboarding_dynamic_color_label">Dynamic color</string>
+    <string name="onboarding_dynamic_color_desc">Use colors derived from your wallpaper (Android
+        12+)</string>
+    <string name="hr_zone_n">Zone %1$d</string>
+    <string name="message_no_data_available">No data available</string>
+    <string name="error_backup_restore_validation">Restore validation failed</string>
+    <string name="error_backup_wrong_password">Incorrect backup password</string>
+    <string name="restore_partial_success_message">Health data was restored, but settings could not be restored. Restart Readylytics, then run restore again if settings still look wrong.</string>
+    <string name="delta_up">↑</string>
+    <string name="delta_up_format">%1$s %2$s</string>
+    <string name="delta_up_with_unit">↑ %1$d %2$s</string>
+    <string name="delta_down">↓</string>
+    <string name="delta_down_with_unit">↓ %1$d %2$s</string>
+    <string name="delta_no_change">—</string>
+
+
+    <string name="action_delete_drop_zone">Drop here to remove</string>
+    <string name="action_hide_drop_zone">Drop here to hide</string>
+    <string name="action_done">Done</string>
+    <string name="action_done_editing">Done editing</string>
+    <string name="action_cancel_editing">Cancel editing</string>
+    <string name="action_customize">Customize</string>
+    <string name="action_manage_menu">Manage</string>
+    <string name="action_reset_to_defaults">Reset to defaults</string>
+
+
+    <string name="unit_metric_cm">cm</string>
+    <string name="label_height">Height</string>
+    <string name="label_feet">Feet</string>
+    <string name="label_inches">Inches</string>
+    <string name="unit_ft">ft</string>
+    <string name="unit_in">in</string>
+    <string name="height_range_hint_metric">Range: 120–250 cm</string>
+    <string name="height_range_hint_imperial">Range: 3\'11\" - 8\'2\"</string>
+    <string name="height_bmi_note">Used for BMI calculation in weight tracking</string>
+    <string name="error_height_feet">Feet: 3–8</string>
+    <string name="error_height_inches">Inches: 0–11</string>
+    <string name="error_height_out_of_range">Height out of range (120–250 cm)</string>
+
+
+    <string name="label_baseline">Baseline</string>
+    <string name="accessibility_drag_to_reorder">Drag to reorder</string>
+    <string name="unit_system_label">Unit system</string>
+    <string name="unit_system_metric_label">Metric (cm, kg)</string>
+    <string name="unit_system_imperial_label">Imperial (ft/in, lbs)</string>
+    <string name="week_start_day_label">Start of week</string>
+    <string name="accessibility_more_information">More information</string>
+    <string name="accessibility_prev_day">Previous day</string>
+
+    <string name="accessibility_next_day">Next day</string>
+    <string name="accessibility_date_pill">%1$s, %2$s. Tap to open date picker.</string>
+    <string name="date_switcher_label_today">Today</string>
+    <string name="date_switcher_label_yesterday">Yesterday</string>
+    <string name="date_switcher_label_selected">Selected date</string>
+    <string name="tooltip_circadian_score">Measures how regular your sleep schedule is.\n\nHigh
+        consistency stabilizes your internal clock, improving deep sleep and energy levels.\n\n• ≥
+        80%%: Optimal\n• 60–79%%: Neutral\n• 40–59%%: Warning\n• &lt; 40%%: Poor\n\nConsistency
+        Window: ±%1$d min grace period before score drops.</string>
+    <string name="spo2_calibrating">Calibrating</string>
+    <string name="label_circadian_consistency">Circadian</string>
+    <string name="label_circadian_median">Median: %1$s→%2$s</string>
+    <string name="chart_accessibility_no_selection">No point selected</string>
+    <string name="chart_accessibility_selected_sleep_stage">Selected: %1$s stage, duration %2$s, starting at %3$s</string>
+    <string name="action_previous_point">Previous point</string>
+    <string name="action_next_point">Next point</string>
+    <string name="action_clear_selection">Clear selection</string>
+    <string name="tooltip_ras">Your 7-day rolling Readylytics Activity Score (RAS).\nBased on how often and how
+        hard you challenge your heart.\n\n• 100+: Optimal\n• 75-99: Neutral\n• 50-74: Warning\n•
+        &lt; 50: Poor</string>
+    <string name="tooltip_readiness">Preparation for stress based on recent load &amp;
+        recovery.\n\n• 85–100: Peak\n• 60–84: Maintain\n• 30–59: Caution\n• &lt; 30: High Fatigue</string>
+    <string name="tooltip_training_readiness">Keeps legacy Readiness unchanged while blending your active Strain / Training Load source with acute recovery from workout-only Residual Fatigue. When fatigue is unavailable, Training Readiness equals Readiness.\n\n• 85–100: Peak\n• 60–84: Maintain\n• 30–59: Caution\n• &lt; 30: High Fatigue</string>
+    <string name="tooltip_strain_ratio">The ACWR (Acute:Chronic Workload Ratio). Compares recent
+        training load to your baseline.\n\n• &lt;0.5: Poor\n• 0.5–&lt;0.8: Warning\n• 0.8–1.3: Optimal\n• &gt;1.3–1.5: Neutral\n• &gt;1.5–2.0:
+        Warning\n• &gt;2.0: Poor</string>
+    <string name="tooltip_cardio_fitness">Estimated maximal oxygen uptake (VO2 Max), a key indicator of cardiorespiratory fitness. VO2 Max may be estimated using different on-device methods; see Settings for details, including an experimental method not yet broadly validated.</string>
+    <string name="tooltip_cardio_fitness_current">Current: %1$s</string>
+    <string name="tooltip_cooper_norms_header_profile">Cooper Institute Norms (%1$s, %2$s):</string>
+    <string name="tooltip_cooper_norms_header">Cooper Institute Norms:</string>
+    <string name="cooper_category_superior">Superior</string>
+    <string name="cooper_category_excellent">Excellent</string>
+    <string name="cooper_category_good">Good</string>
+    <string name="cooper_category_fair">Fair</string>
+    <string name="cooper_category_poor">Poor</string>
+    <string name="vo2_max_source_label_wearable">Wearable</string>
+    <string name="vo2_max_source_label_estimated">Estimated (Resting HR)</string>
+    <string name="vo2_max_source_label_materko_adapted">Estimated (Resting HR + HRV)</string>
+    <string name="format_age_years">%1$d yrs</string>
+    <string name="tooltip_tsb">Training Stress Balance (TSB = CTL − ATL). Measures form by comparing chronic fitness (42-day CTL) against acute fatigue (7-day ATL).\n\n• &gt; +25: Very Fresh\n• +5 to +25: Fresh / Peaked\n• -10 to +5: Optimal / Productive\n• -30 to -10: Fatigued / Overload\n• &lt; -30: High Risk / Overreached</string>
+    <string name="tsb_zone_label_very_fresh">Transition / Very Fresh</string>
+    <string name="tsb_zone_label_fresh">Fresh / Peaked</string>
+    <string name="tsb_zone_label_optimal">Optimal / Productive</string>
+    <string name="tsb_zone_label_fatigued">Fatigued / Overload</string>
+    <string name="tsb_zone_label_overreached">High Risk / Overreached</string>
+    <string name="card_title_readiness">Readiness</string>
+    <string name="card_title_training_readiness">Training Readiness</string>
+    <string name="card_title_strain_ratio">Strain Ratio</string>
+    <string name="unit_bpm">bpm</string>
+    <string name="unit_mmHg">mmHg</string>
+    <string name="unit_ms">ms</string>
+    <string name="unit_percent">%</string>
+    <string name="unit_steps">steps</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lbs">lbs</string>
+    <string name="unit_celsius">°C</string>
+    <string name="unit_fahrenheit">°F</string>
+    <string name="unit_ml_kg_min">ml/kg/min</string>
+    <string name="label_average">Average</string>
+    <string name="label_normal_limit">Normal Limit</string>
+    <string name="label_min">Min</string>
+    <string name="label_max">Max</string>
+    <string name="label_avg">Avg</string>
+    <string name="period_summary_vs">vs %1$s</string>
+    <string name="period_label_quarter">Q%1$d</string>
+    <string name="label_week_short">Wk %1$d</string>
+    <string name="tooltip_week_range">Weeks %1$d–%2$d</string>
+    <string name="label_timeline">Timeline</string>
+    <string name="label_zone_breakdown">Zone Breakdown</string>
+    <string name="label_trends">Trends</string>
+    <string name="label_history">History</string>
+    <string name="label_rhr">RHR</string>
+    <string name="label_hrv">HRV</string>
+    <string name="label_steps">Steps</string>
+    <string name="label_spo2">SpO2</string>
+    <string name="label_body_temperature">Body temperature</string>
+    <string name="tooltip_sleep_rhr">Average heart rate during sleep.\nTarget: lower or equal to
+        your 30-day rolling average. (Lower = Recovered)</string>
+    <string name="tooltip_sleep_hrv">Variation between heartbeats in milliseconds.\nTarget: Within
+        or above your 30-day rolling average. (Higher = Recovered)</string>
+    <string name="chart_accessibility_rhr_summary">Resting heart rate timeline chart showing heart rate values in beats per minute over the sleep period.</string>
+    <string name="chart_accessibility_selected_rhr">Selected: %1$d bpm at %2$s</string>
+    <string name="chart_accessibility_steps_summary">Steps progress bar showing steps count against daily goal.</string>
+    <string name="chart_accessibility_selected_steps">Selected: %1$s steps, goal %2$s</string>
+
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="label_date_of_birth">Date of birth</string>
+    <string name="label_not_set">Not set</string>
+    <string name="sleep_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="sleep_duration_minutes_only">%1$dm</string>
+    <string name="sleep_duration_hours_only">%1$dh</string>
+    <string name="card_title_sleep_efficiency">Sleep Eff.</string>
+    <string name="card_tooltip_sleep_efficiency">The percentage of time actually asleep while in bed.</string>
+    <string name="card_goal_sleep_efficiency">Goal: &gt;85%</string>
+    <string name="insight_rest_day_perfect_sleep">Your night\'s rest was perfect</string>
+    <string name="card_efficiency_format">%1$s%%</string>
+    <string name="hr_zones_footer">Zones are used for TRIMP and workout intensity tracking.</string>
+    <string name="tooltip_vitals_spo2" formatted="false">Average sleeping oxygen saturation last night.</string>
+    <string name="tooltip_vitals_body_temperature" formatted="false">Average sleeping body temperature last night, compared to your 14-day baseline.</string>
+    <string name="body_temperature_calibrating">Calibrating</string>
+    <string name="spo2_optimal">Optimal</string>
+    <string name="spo2_normal">Normal</string>
+    <string name="spo2_warning">Warning</string>
+    <string name="spo2_poor">Poor</string>
+    <string name="label_daily_steps">Daily Steps</string>
+    <string name="hr_no_data">-- bpm</string>
+    <string name="hr_avg_display">bpm · avg %1$d</string>
+    <string name="card_tooltip_weight_no_data">Weight from Health Connect</string>
+    <string name="card_tooltip_weight_latest">Latest weight measurement.</string>
+    <string name="card_tooltip_body_fat_no_data">Body fat percentage from Health Connect</string>
+    <string name="card_tooltip_body_fat_latest">Body fat percentage.</string>
+    <string name="card_tooltip_bp_no_data">Blood pressure from Health Connect</string>
+    <string name="card_tooltip_bp_latest">Latest blood pressure reading.</string>
+    <string name="card_bp_status_optimal">Optimal: \u2264120/80 mmHg</string>
+    <string name="card_bp_status_neutral">Neutral: otherwise \u2264129/89 mmHg</string>
+    <string name="card_bp_status_warning">Warning: otherwise \u2264139/99 mmHg</string>
+    <string name="card_bp_status_poor">Poor: all other readings</string>
+    <string name="insight_dismiss_description">Dismiss health insight</string>
+    <string name="insight_rerun_description">Restore dismissed health insights</string>
+    <string name="insight_detail_show_explanation_format">Show explanation for %1$s</string>
+    <string name="tooltip_sleep_score">Total quality of rest based on duration and cycles.\n\n• 80–100: Optimal\n• 60–79: Fair\n• &lt; 60: Poor</string>
+    <string name="tooltip_sleep_rhr_baseline">\n\nBaseline: %1$d bpm %2$s (%3$d bpm)</string>
+    <string name="tooltip_sleep_rhr_no_baseline">\n\nNot enough data to calculate baseline.</string>
+    <string name="tooltip_sleep_hrv_baseline">\n\nBaseline: %1$d ms %2$s (%3$d ms)</string>
+    <string name="tooltip_sleep_hrv_baseline_no_today">\n\nBaseline: %1$d ms (today\'s HRV not yet available)</string>
+    <string name="tooltip_sleep_hrv_no_baseline">\n\nNot enough data to calculate baseline.</string>
+    <string name="tooltip_sleep_hrv_diagnostics">\n\nDiagnostics:\n• Z-score: %1$s\n• σ (ln-scale): %2$s</string>
+    <string name="tooltip_sleep_duration">Total time asleep last night.\n\nGoal: %1$s</string>
+
+    <!-- Data retention shared settings -->
+    <string name="settings_retention_description">Automatically delete data older than the retention
+        period.</string>
+    <string name="settings_retention_enabled_label">Retention Enabled</string>
+    <string name="settings_retention_period_label">Retention Period</string>
+    <plurals name="settings_retention_months">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+
+    <!-- Sync progress screen (shared between onboarding catch-up sync and Settings resync) -->
+    <string name="sync_progress_fetching_data">Fetching data: Day %1$d of %2$d</string>
+    <string name="sync_progress_finishing_setup">Finishing setup…</string>
+    <string name="sync_progress_phase_ingest">Fetching Health Connect data (batch %1$d of %2$d)…</string>
+    <string name="sync_progress_phase_ingest_indeterminate">Fetching Health Connect data (page %1$d)…</string>
+    <string name="sync_progress_phase_prune">Cleaning up local data…</string>
+    <string name="sync_progress_phase_reconcile">Linking sleep and workout sessions…</string>
+    <string name="sync_progress_view_logs">Show log output</string>
+    <string name="sync_progress_hide_logs">Hide log output</string>
+    <string name="sync_progress_download_logs">Download Logs</string>
+    <string name="sync_progress_logs_empty">No logs available yet</string>
+    <string name="sync_progress_continue_in_background">Continue in background</string>
+    <string name="recalculating_progress">Recalculating day %1$d of %2$d</string>
+    <string name="resync_notification_preparing">Preparing…</string>
+    <string name="resync_phase_ingest">Fetching Health Connect data (batch %1$d of %2$d)…</string>
+    <string name="resync_phase_ingest_indeterminate">Fetching Health Connect data (page %1$d)…</string>
+    <string name="resync_phase_prune">Cleaning up local data…</string>
+    <string name="resync_phase_reconcile">Linking sleep and workout sessions…</string>
+    <string name="error_sync_failed">Sync failed</string>
+    <string name="tab_vitals">Vitals</string>
+    <string name="card_title_insights">Insights</string>
+    <string name="insight_restore_dismissed">Restore dismissed insights (%1$d)</string>
+    <!-- Dashboard Typed Cards -->
+    <string name="metric_status_optimal">Optimal</string>
+    <string name="metric_status_neutral">Neutral</string>
+    <string name="metric_status_warning">Warning</string>
+    <string name="metric_status_poor">Poor</string>
+    <string name="metric_status_calibrating">Calibrating</string>
+    <string name="metric_value_unavailable">—</string>
+    <string name="score_maximum">100</string>
+    <string name="metric_unavailable_missing_value">No data available</string>
+    <string name="metric_unavailable_missing_target">Target not set</string>
+    <string name="metric_unavailable_baseline_not_ready">Baseline not ready</string>
+    <string name="metric_unavailable_missing_bmi">Missing height for BMI</string>
+    <string name="bmi_secondary_text">BMI: %1$s</string>
+
+
+    <!-- Extracted from Dashboard for UniversalMetricCard -->
+    <string name="menu_content_description_visualization_style">Change visualization style</string>
+    <string name="mode_gauge">Gauge</string>
+    <string name="mode_bar">Bar</string>
+    <string name="mode_value">Value</string>
+    <string name="display_mode_label">Display mode</string>
+    <string name="menu_item_description_mode">Visualization style: %1$s</string>
+    <string name="menu_item_description_mode_selected">Visualization style: %1$s, selected</string>
+    <string name="semantics_edit_mode_separator">, %1$s</string>
+
+    <!-- History Pagination -->
+    <string name="pagination_page_info">Page %1$d of %2$d</string>
+    <string name="pagination_button_previous">Previous page</string>
+    <string name="pagination_button_next">Next page</string>
+
+</resources>

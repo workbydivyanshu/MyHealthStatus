@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vitals layout management -->
+    <string name="vitals_manage_layout">Customize Vitals</string>
+    <string name="vitals_management_cards_section_title">Vitals Cards</string>
+    <string name="vitals_management_diagrams_section_title">Diagrams</string>
+
+    <!-- General Labels -->
+    <string name="label_physiological_trends">Physiological trends</string>
+    <string name="label_systolic_ref">Systolic (Ref: &lt;120)</string>
+    <string name="label_diastolic_ref">Diastolic (Ref: &lt;80)</string>
+
+    <!-- Steps -->
+    
+    <string name="label_goal">Goal</string>
+    <string name="steps_fraction_display">%1$s / %2$s</string>
+    <string name="label_steps_today">Steps Today</string>
+    <plurals name="tooltip_steps_today">
+        <item quantity="one">Total steps recorded today.\nGoal: %1$d step.</item>
+        <item quantity="other">Total steps recorded today.\nGoal: %1$d steps.</item>
+    </plurals>
+
+    <!-- Heart Rate Details -->
+
+    <string name="hr_zone_0_range">&lt; %1$d bpm</string>
+    <string name="hr_zone_inner_range">%1$d–%2$d bpm</string>
+    <string name="hr_zone_above_range">&gt; %1$d bpm</string>
+
+    <!-- Weight Details -->
+    <string name="label_weight">Weight</string>
+    <string name="label_weight_unit_format">Weight (%1$s)</string>
+    <string name="tooltip_weight_current">Latest weight: %1$s\nHeight: %2$s</string>
+    <string name="label_bmi">BMI</string>
+    <string name="tooltip_bmi">Body Mass Index\n\nUnder 18.5: Underweight\n18.5-24.9: Healthy
+        weight\n25-29.9: Overweight\n30+: Obesity</string>
+    <string name="label_weight_trend">Weight Trend</string>
+    <string name="weight_history_title_format">Weight (%1$s)</string>
+    <string name="weight_history_subtitle_with_delta">%1$s %2$s · %3$s %2$s</string>
+    <string name="weight_history_subtitle_no_delta">%1$s %2$s</string>
+    <string name="weight_status_underweight">Underweight</string>
+    <string name="weight_status_healthy_weight">Healthy Weight</string>
+    <string name="weight_status_overweight">Overweight</string>
+    <string name="weight_status_obesity">Obesity</string>
+    <string name="weight_status_calibrating">Calibrating</string>
+
+    <!-- Body Fat Details -->
+    <string name="label_body_fat_percentage">Body Fat Percentage</string>
+    <string name="label_body_fat">Body Fat</string>
+    <string name="tooltip_body_fat_current">Current: %1$s%%\nReference anchors: %2$s%%–%3$s%%\nProfile reference marker: %4$s%%\nReference group: %5$s\n\nThese visual references do not define the health status. Status follows the canonical category bands and is independent of age.</string>
+    <string name="body_fat_reference_group_unset">Other / Prefer not to say / unset</string>
+    <string name="label_body_fat_trend">Body Fat Trend</string>
+    <string name="body_fat_history_title_format">Body Fat (%1$s)</string>
+    <string name="body_fat_history_subtitle_with_lean_mass">%1$s%% · %2$s %3$s lean mass</string>
+    <string name="body_fat_history_subtitle_no_lean_mass">%1$s%%</string>
+    <string name="body_fat_category_below_essential">Below essential</string>
+    <string name="body_fat_category_essential">Essential</string>
+    <string name="body_fat_category_athletic">Athletic</string>
+    <string name="body_fat_category_fitness">Fitness</string>
+    <string name="body_fat_category_acceptable">Acceptable</string>
+    <string name="body_fat_category_obese">Obese</string>
+    <string name="body_fat_category_below_reference">Below reference</string>
+    <string name="body_fat_category_within_reference">Within reference</string>
+    <string name="body_fat_category_above_reference">Above reference</string>
+
+    <!-- Blood Pressure Details -->
+    <string name="label_blood_pressure">Blood Pressure</string>
+    <string name="label_systolic">Systolic</string>
+    <string name="tooltip_blood_pressure_systolic">Latest systolic blood pressure
+        measurement.\n\nOptimal: ≤120\nNeutral: 121–129\nWarning: 130–139\nPoor: ≥140</string>
+    <string name="label_diastolic">Diastolic</string>
+    <string name="tooltip_blood_pressure_diastolic">Latest diastolic blood pressure
+        measurement.\n\nOptimal: ≤80\nNeutral: 81–89\nWarning: 90–99\nPoor: ≥100</string>
+    <string name="label_blood_pressure_trend">Blood Pressure Trend</string>
+    <string name="bp_history_title_format">Blood Pressure (%1$s)</string>
+    <string name="bp_history_subtitle_format">%1$d/%2$d mmHg</string>
+    <string name="bp_status_normal">Normal</string>
+    <string name="bp_status_elevated">Elevated</string>
+    <string name="bp_status_stage1">Stage 1</string>
+    <string name="bp_status_stage2">Stage 2</string>
+
+    <!-- General Vitals overview metric names -->
+    <string name="label_hrv_rmssd">HRV (RMSSD)</string>
+    <string name="label_resting_heart_rate">Resting heart rate</string>
+    <string name="label_oxygen_saturation">Oxygen saturation</string>
+
+    <!-- Tooltips & specific card labels -->
+
+    <!-- Cardio Fitness (VO2 Max) -->
+    <string name="card_cardio_fitness">Cardio Fitness (VO2 Max)</string>
+    <string name="label_cardio_fitness">Cardio Fitness</string>
+    <string name="label_cardio_fitness_trend">VO2 Max Trend</string>
+    <string name="label_cooper_normative_ladder">Cooper Normative Ladder</string>
+    <string name="label_scientific_methodology">Scientific Methodology</string>
+    <string name="cardio_fitness_methodology_body">VO2 Max is read directly from your wearable when Health Connect provides it. Otherwise it is estimated from your resting heart rate and maximum heart rate using the method of Uth et al. (2004), \"Estimation of VO2max from the ratio between HRmax and HRrest\". Fitness categories follow the Cooper Institute\'s age- and sex-adjusted normative tables.</string>
+
+</resources>

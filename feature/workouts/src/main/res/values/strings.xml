@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Workout Recovery -->
+    <string name="workout_recovery_header">Heart rate recovery</string>
+    <string name="workout_recovery_tooltip_description">A drop of 18+ bpm in the first minute is
+        considered good.</string>
+    <string name="workout_recovery_item_1min">1 Minute</string>
+    <string name="workout_recovery_item_2min">2 Minutes</string>
+    <string name="workout_recovery_item_3min">3 Minutes</string>
+    <string name="workout_recovery_bpm_value">%1$d bpm</string>
+    <string name="workout_recovery_na">N/A</string>
+
+    <!-- Workout Header -->
+    <!-- Exercise type labels, one per Health Connect ExerciseSessionRecord.EXERCISE_TYPE_* constant.
+         Keys are derived from the ExerciseType enum constant names; see ExerciseTypeExtensions.kt. -->
+    <string name="exercise_type_other_workout">Workout</string>
+    <string name="exercise_type_badminton">Badminton</string>
+    <string name="exercise_type_baseball">Baseball</string>
+    <string name="exercise_type_basketball">Basketball</string>
+    <string name="exercise_type_biking">Biking</string>
+    <string name="exercise_type_biking_stationary">Stationary biking</string>
+    <string name="exercise_type_boot_camp">Boot camp</string>
+    <string name="exercise_type_boxing">Boxing</string>
+    <string name="exercise_type_calisthenics">Calisthenics</string>
+    <string name="exercise_type_cricket">Cricket</string>
+    <string name="exercise_type_dancing">Dancing</string>
+    <string name="exercise_type_elliptical">Elliptical</string>
+    <string name="exercise_type_exercise_class">Exercise class</string>
+    <string name="exercise_type_fencing">Fencing</string>
+    <string name="exercise_type_football_american">American football</string>
+    <string name="exercise_type_football_australian">Australian football</string>
+    <string name="exercise_type_frisbee_disc">Frisbee</string>
+    <string name="exercise_type_golf">Golf</string>
+    <string name="exercise_type_guided_breathing">Guided breathing</string>
+    <string name="exercise_type_gymnastics">Gymnastics</string>
+    <string name="exercise_type_handball">Handball</string>
+    <string name="exercise_type_high_intensity_interval_training">HIIT</string>
+    <string name="exercise_type_hiking">Hiking</string>
+    <string name="exercise_type_ice_hockey">Ice hockey</string>
+    <string name="exercise_type_ice_skating">Ice skating</string>
+    <string name="exercise_type_martial_arts">Martial arts</string>
+    <string name="exercise_type_paddling">Paddling</string>
+    <string name="exercise_type_paragliding">Paragliding</string>
+    <string name="exercise_type_pilates">Pilates</string>
+    <string name="exercise_type_racquetball">Racquetball</string>
+    <string name="exercise_type_rock_climbing">Rock climbing</string>
+    <string name="exercise_type_roller_hockey">Roller hockey</string>
+    <string name="exercise_type_rowing">Rowing</string>
+    <string name="exercise_type_rowing_machine">Rowing machine</string>
+    <string name="exercise_type_rugby">Rugby</string>
+    <string name="exercise_type_running">Running</string>
+    <string name="exercise_type_running_treadmill">Treadmill running</string>
+    <string name="exercise_type_sailing">Sailing</string>
+    <string name="exercise_type_scuba_diving">Scuba diving</string>
+    <string name="exercise_type_skating">Skating</string>
+    <string name="exercise_type_skiing">Skiing</string>
+    <string name="exercise_type_snowboarding">Snowboarding</string>
+    <string name="exercise_type_snowshoeing">Snowshoeing</string>
+    <string name="exercise_type_soccer">Soccer</string>
+    <string name="exercise_type_softball">Softball</string>
+    <string name="exercise_type_squash">Squash</string>
+    <string name="exercise_type_stair_climbing">Stair climbing</string>
+    <string name="exercise_type_stair_climbing_machine">Stair climbing machine</string>
+    <string name="exercise_type_strength_training">Strength training</string>
+    <string name="exercise_type_stretching">Stretching</string>
+    <string name="exercise_type_surfing">Surfing</string>
+    <string name="exercise_type_swimming_open_water">Open water swimming</string>
+    <string name="exercise_type_swimming_pool">Pool swimming</string>
+    <string name="exercise_type_table_tennis">Table tennis</string>
+    <string name="exercise_type_tennis">Tennis</string>
+    <string name="exercise_type_volleyball">Volleyball</string>
+    <string name="exercise_type_walking">Walking</string>
+    <string name="exercise_type_water_polo">Water polo</string>
+    <string name="exercise_type_weightlifting">Weightlifting</string>
+    <string name="exercise_type_wheelchair">Wheelchair</string>
+    <string name="exercise_type_yoga">Yoga</string>
+
+    <!-- Workout Metrics -->
+    <string name="workout_metric_training_load">Training load</string>
+    <string name="workout_metric_avg_pulse">Avg Pulse</string>
+    <string name="workout_metric_gained_strain">Gained Strain</string>
+    <string name="workout_metric_ras">RAS</string>
+    <string name="workout_metric_trimp">TRIMP</string>
+    <string name="workout_metric_bpm">bpm</string>
+    <string name="workout_metric_strain">Strain</string>
+    <string name="workout_metric_points">points</string>
+    <string name="workout_metric_overall_load">Overall load</string>
+    <string name="workout_metric_intensity">Intensity</string>
+    <string name="workout_metric_unavailable">Unavailable</string>
+    <string name="workout_metric_out_of_five">%1$d/5</string>
+    <string name="workout_tooltip_training_load">Total training impulse. Numeric TRIMP remains
+        source value for load calculations.</string>
+    <string name="workout_tooltip_avg_pulse">Average heart rate during the workout.</string>
+    <string name="workout_tooltip_gained_strain">Total strain gained from this workout.</string>
+    <string name="workout_tooltip_ras">Readylytics Activity Score (RAS) points gained from this
+        workout. RAS summarizes meaningful cardiovascular activity.</string>
+    <string name="workout_tooltip_overall_load">Overall workout load. Based on total TRIMP, with
+        at most one promotion for sufficiently high sustained intensity.</string>
+    <string name="workout_tooltip_intensity">Workout intensity. Based on TRIMP per minute when
+        duration and heart-rate coverage are sufficient.</string>
+
+    <!-- Workout Stats -->
+    <string name="workout_stats_acwr_title">Training Load &amp; Strain Ratio</string>
+    <string name="workout_stats_ras_title">Readylytics Activity Score</string>
+    <string name="workout_stats_history_title">History</string>
+    <string name="workout_stats_weekly_title">Weekly training</string>
+    <string name="workout_stats_weekly_training_time">Training time</string>
+    <string name="workout_stats_weekly_workouts">Workouts</string>
+    <string name="workout_stats_weekly_active_days">Active days</string>
+    <string name="workout_stats_weekly_active_days_value">%1$d / 7</string>
+    <string name="workout_stats_weekly_vs_last_week">vs last week</string>
+    <string name="weekly_volume_trend_title">Training time comparison</string>
+    <string name="weekly_volume_trend_legend_this_week">This week</string>
+    <string name="weekly_volume_trend_legend_last_week">Last week</string>
+    <string name="weekly_volume_tooltip_this_week_format">This week: %1$s</string>
+    <string name="weekly_volume_tooltip_last_week_format">Last week: %1$s</string>
+    <string name="weekly_volume_tooltip_diff_format">%1$s vs last week</string>
+    <!-- java.time date pattern for the weekly volume tooltip heading, e.g. "Thu, Aug 20". -->
+    <string name="weekly_volume_tooltip_date_pattern">EEE, MMM d</string>
+    <string name="workout_zones_title">Heart rate zones</string>
+    <string name="workouts_manage_layout">Customize Workouts</string>
+    <string name="workouts_management_cards_section_title">Cards</string>
+    <string name="workouts_management_diagrams_section_title">Diagrams</string>
+    <string name="workouts_management_history_section_title">History</string>
+
+    <!-- Workout Intensities -->
+    <string name="workout_intensity_very_hard">Very Hard</string>
+    <string name="workout_intensity_hard">Hard</string>
+    <string name="workout_intensity_moderate">Moderate</string>
+    <string name="workout_intensity_light">Light</string>
+    <string name="workout_intensity_very_light">Very Light</string>
+
+    <!-- Workout History Page/Items -->
+    <string name="workout_history_item_subtitle">%1$d min · Strain %2$s · %3$s</string>
+    <string name="workout_history_bpm_format">%1$d bpm</string>
+    <string name="workout_history_bpm_na">-- bpm</string>
+    <string name="workout_history_page_info">Page %1$d of %2$d</string>
+    <string name="workout_history_button_prev">Previous page</string>
+    <string name="workout_history_button_next">Next page</string>
+
+    <!-- Accessibility -->
+    <string name="chart_accessibility_trimp_summary">Heart rate intensity timeline chart showing workout heart rate over the duration of the exercise.</string>
+    <string name="chart_accessibility_ras_summary">RAS weekly breakdown bar showing daily Readylytics Activity Score contribution.</string>
+    <string name="label_workout_details">Workout details</string>
+    <string name="acwr_training_load">Training load</string>
+    <string name="acwr_legend_daily_trimp">Daily TRIMP</string>
+    <string name="acwr_legend_strain_ratio">Strain Ratio</string>
+    <string name="acwr_tooltip_trimp_format">TRIMP: %1$s</string>
+    <string name="acwr_tooltip_strain_format">Strain: %1$s</string>
+    <string name="acwr_tooltip_avg_trimp_format">Avg. TRIMP: %1$s</string>
+    <string name="acwr_tooltip_avg_strain_format">Avg. Strain: %1$s</string>
+    <string name="training_load_metric_acwr">Strain Ratio</string>
+    <string name="training_load_metric_tsb">Training Stress Balance (TSB)</string>
+    <string name="training_load_metric_tsb_toggle">TSB</string>
+    <string name="tsb_zone_very_fresh">Transition / Very Fresh</string>
+    <string name="tsb_zone_fresh">Fresh / Peaked</string>
+    <string name="tsb_zone_optimal">Optimal / Productive</string>
+    <string name="tsb_zone_fatigued">Fatigued / Overload</string>
+    <string name="tsb_zone_overreached">High Risk / Overreached</string>
+    <string name="tsb_tooltip_format">TSB: %1$s</string>
+    <string name="tsb_tooltip_avg_format">Avg. TSB: %1$s</string>
+    <string name="message_no_hr_data">No HR data available</string>
+    <string name="label_minutes">Minutes</string>
+    <string name="chart_accessibility_selected_trimp">Selected: %1$s at %2$s</string>
+
+    <!-- GPS & Performance Details -->
+    <string name="workout_metric_distance">Distance</string>
+    <string name="workout_metric_avg_pace">Avg. Pace</string>
+    <string name="workout_metric_avg_speed">Avg. Speed</string>
+    <string name="workout_metric_elevation_gain">Elevation Gain</string>
+    <string name="workout_metric_pace_unit_min_km">min/km</string>
+    <string name="workout_metric_pace_unit_min_mi">min/mi</string>
+    <string name="workout_metric_speed_unit_kmh">km/h</string>
+    <string name="workout_metric_speed_unit_mph">mph</string>
+    <string name="workout_metric_distance_unit_km">km</string>
+    <string name="workout_metric_distance_unit_mi">mi</string>
+    <string name="workout_metric_distance_unit_m">m</string>
+    <string name="workout_metric_elevation_unit_m">m</string>
+    <string name="workout_metric_elevation_unit_ft">ft</string>
+    <string name="workout_route_title">Route Contour</string>
+    <string name="workout_route_permission_required_title">Route data requires permission</string>
+    <string name="workout_route_permission_required_desc">Grant exercise route permissions in Health Connect to view GPS routes.</string>
+    <string name="workout_route_grant_permission">Grant permission</string>
+    <string name="workout_route_scale_format">%1$s</string>
+    <string name="workout_route_grid_legend">Grid: %1$s</string>
+    <string name="workout_route_grid_content_description">Route contour with a distance grid; each square is %1$s across.</string>
+    <string name="workout_chart_pace_title">Pace Profile</string>
+    <string name="workout_chart_speed_title">Speed Profile</string>
+    <string name="workout_chart_elevation_title">Elevation Profile</string>
+    <string name="workout_tooltip_distance">Total distance covered during the workout.</string>
+    <string name="workout_tooltip_avg_pace">Average pace over the duration of the workout.</string>
+    <string name="workout_tooltip_avg_speed">Average speed over the duration of the workout.</string>
+    <string name="workout_tooltip_elevation_gain">Total positive vertical ascent accumulated during the workout.</string>
+    <string name="chart_accessibility_pace_summary">Pace profile line chart showing workout pace along distance.</string>
+    <string name="chart_accessibility_speed_summary">Speed profile line chart showing workout speed along distance.</string>
+    <string name="chart_accessibility_elevation_summary">Elevation profile line chart showing altitude along distance.</string>
+    <string name="chart_accessibility_selected_pace">Selected: %1$s at %2$s</string>
+    <string name="chart_accessibility_selected_speed">Selected: %1$s at %2$s</string>
+    <string name="chart_accessibility_selected_elevation">Selected: %1$s at %2$s</string>
+
+    <!-- Workout Detail Customization -->
+    <string name="workout_detail_item_pace_speed">Avg. Pace / Speed</string>
+    <string name="workout_detail_item_pace_speed_chart">Pace / Speed profile</string>
+    <string name="workout_detail_manage_layout">Customize %1$s layout</string>
+    <string name="workout_detail_manage_items_section_title">Items</string>
+    <string name="workout_detail_item_unavailable">No data for this workout</string>
+    <string name="workout_detail_not_found">This workout is no longer available.</string>
+    <string name="workout_layout_type_running">Running</string>
+    <string name="workout_layout_type_walking">Walking</string>
+    <string name="workout_layout_type_cycling">Cycling</string>
+    <string name="workout_layout_type_swimming">Swimming</string>
+    <string name="workout_layout_type_strength">Strength</string>
+    <string name="workout_layout_type_hiking">Hiking</string>
+    <string name="workout_layout_type_yoga">Yoga</string>
+    <string name="workout_layout_type_pilates">Pilates</string>
+    <string name="workout_layout_type_elliptical">Elliptical</string>
+    <string name="workout_layout_type_rowing">Rowing</string>
+    <string name="workout_layout_type_stairs">Stairs</string>
+    <string name="workout_layout_type_hiit">HIIT</string>
+    <string name="workout_layout_type_other">Other workouts</string>
+
+    <!-- Activity volume -->
+    <string name="activity_volume_title">Activity volume</string>
+    <string name="activity_volume_view_all">View all</string>
+    <string name="activity_volume_delta_missing">-</string>
+    <string name="activity_volume_empty">No workouts this week</string>
+    <string name="activity_volume_last_week">Last week %1$s</string>
+    <string name="activity_volume_distance_permission_warning">Distance access is off in Health Connect, so distance totals are missing.</string>
+    <string name="activity_volume_distance_permission_action">Turn on</string>
+
+    <!-- Training mix -->
+    <string name="training_mix_title">Training mix</string>
+    <string name="training_mix_empty">No workouts recorded this week</string>
+    <string name="training_mix_total">Total</string>
+    <string name="training_mix_percentage">%1$d%%</string>
+    <string name="training_mix_percentage_less_than_one">&lt;1%</string>
+    <string name="training_mix_item_accessibility">%1$s: %2$s, %3$s</string>
+    <string name="training_mix_accessibility_summary">Training mix: %1$s total. %2$s</string>
+
+    <!-- Residual Fatigue Curve -->
+    <string name="chart_residual_fatigue_curve_title">Residual Fatigue</string>
+    <string name="fatigue_range_one_day">1D</string>
+    <string name="fatigue_range_three_days">3D</string>
+    <string name="fatigue_range_seven_days">7D</string>
+    <string name="chart_residual_fatigue_curve_description">Continuous exponential decay curve showing workout fatigue spikes and decay over time.</string>
+    <string name="chart_residual_fatigue_empty">No residual fatigue data available for this range.</string>
+    <string name="chart_residual_fatigue_tooltip_format">%1$s • Fatigue: %2$.1f</string>
+</resources>

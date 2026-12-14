@@ -1,0 +1,128 @@
+package app.readylytics.health.core.database.data.repository
+
+import app.readylytics.health.core.database.data.local.AuthoritativeHeartRateReader
+import app.readylytics.health.core.database.data.local.observeSleepSession
+import app.readylytics.health.core.database.data.local.rangeInOfType
+import app.readylytics.health.core.database.data.local.countInRangeOfType
+import app.readylytics.health.core.database.data.local.typePagesInRange
+import app.readylytics.health.core.database.data.local.AuthoritativeHrRange
+import app.readylytics.health.core.databaseschema.data.local.dao.HeartRateDao
+import app.readylytics.health.core.databaseschema.data.local.dao.HrvDao
+import app.readylytics.health.core.databaseschema.data.local.dao.MinuteBucketDao
+import app.readylytics.health.core.databaseschema.data.local.entity.HrvRecordEntity
+import app.readylytics.health.core.model.domain.model.HrRangeAggregate
+import app.readylytics.health.core.model.domain.repository.HeartRateRecordData
+import app.readylytics.health.core.model.domain.repository.HeartRateRepository
+import app.readylytics.health.core.model.domain.repository.HeartRateResolution
+import app.readylytics.health.core.model.domain.repository.HeartRateSeries
+import app.readylytics.health.core.model.domain.repository.HrvRecordData
+import app.readylytics.health.core.model.domain.repository.TypedHeartRateRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class HeartRateRepositoryImpl private constructor(
+    private val heartRateDao: HeartRateDao,
+    private val hrvDao: HrvDao,
+    private val authoritativeReader: AuthoritativeHeartRateReader,
+    private val typedDelegate: TypedHeartRateRepository
+) : HeartRateRepository, TypedHeartRateRepository by typedDelegate {
+
+    @Inject
+    constructor(
+        heartRateDao: HeartRateDao,
+        hrvDao: HrvDao,
+        authoritativeReader: AuthoritativeHeartRateReader,
+    ) : this(heartRateDao, hrvDao, authoritativeReader, TypedHeartRateRepositoryImpl(authoritativeReader))
+
+    constructor(
+        heartRateDao: HeartRateDao,
+        hrvDao: HrvDao,
+        minuteBucketDao: MinuteBucketDao,
+    ) : this(heartRateDao, hrvDao, AuthoritativeHeartRateReader(heartRateDao, minuteBucketDao))
+
+    override suspend fun getMinHrInRange(
+        startTimeMs: Long,
+        endTimeMs: Long,
+    ): Int? = authoritativeReader.minBpmInRange(startTimeMs, endTimeMs)
+
+    override suspend fun getByTimeRange(
+        startTimeMs: Long,
+        endTimeMs: Long,
+    ): List<HeartRateRecordData> =
+        authoritativeReader.rangeIn(startTimeMs, endTimeMs).mergedSamples().map { mapToDomain(it) }
+
+    override fun observeSleepHrTimelineForSession(sessionId: String): Flow<HeartRateSeries> =
+        authoritativeReader.observeSleepSession(sessionId).map { range ->
+            HeartRateSeries(range.mergedSamples().map { mapToDomain(it) }, range.resolution)
+        }.distinctUntilChanged()
+
+    override fun observeSleepHrvSince(fromMs: Long): Flow<List<HrvRecordData>> =
+        hrvDao.observeSleepHrvSince(fromMs).map { list ->
+            list.map { mapToDomain(it) }
+        }
+
+    override fun observeSleepHrvTimelineForSession(sessionId: String): Flow<List<HrvRecordData>> =
+        hrvDao.observeSleepHrvTimelineForSession(sessionId).map { list -> list.map { mapToDomain(it) } }
+
+    override fun observeByTimeRange(
+        startMs: Long,
+        endMs: Long,
+    ): Flow<List<HeartRateRecordData>> =
+        authoritativeReader.observeRange(startMs, endMs).map { range ->
+            range.mergedSamples().map { mapToDomain(it) }
+        }
+
+    override fun observeAggregateByTimeRange(
+        startMs: Long,
+        endMs: Long,
+    ): Flow<HrRangeAggregate?> = heartRateDao.observeAggregateByTimeRange(startMs, endMs)
+
+    override suspend fun getRecoveryWindowSamples(startTimeMs: Long, endTimeMs: Long): HeartRateSeries =
+        authoritativeReader.rangeIn(startTimeMs, endTimeMs).toSeries()
+
+    override fun observeTimelineWithResolution(startMs: Long, endMs: Long): Flow<HeartRateSeries> =
+        authoritativeReader
+            .observeRange(startMs, endMs)
+            .map { it.toSeries() }
+            .distinctUntilChanged()
+}
+
+private fun AuthoritativeHrRange.toSeries(): HeartRateSeries {
+    val hot = rawSamples.map { mapToDomain(it) }
+    if (warmBuckets.isEmpty()) return HeartRateSeries(hot, HeartRateResolution.RAW)
+    val samples = warmSamples()
+    val warm =
+        buildList(samples.size) {
+            samples.forEachIndexed { _, timestampMs, bpm ->
+                add(warmSampleToDomain(timestampMs, bpm))
+            }
+        }
+    return HeartRateSeries(
+        points = (hot + warm).sortedBy { it.timestampMs },
+        resolution = HeartRateResolution.RECONSTRUCTED,
+    )
+}
+
+private fun mapToDomain(entity: HrvRecordEntity): HrvRecordData =
+    HrvRecordData(
+        id = "${entity.sourceRecordRef}:${entity.timestampMs}",
+        timestampMs = entity.timestampMs,
+        rmssdMs = entity.rmssdMs,
+        recordType = entity.recordType,
+        sessionId = entity.sessionId,
+        deviceName = entity.deviceName,
+    )
+
+private fun warmSampleToDomain(timestampMs: Long, bpm: Int): HeartRateRecordData =
+    HeartRateRecordData(
+        id = "warm:$timestampMs",
+        timestampMs = timestampMs,
+        beatsPerMinute = bpm,
+        recordType = "RECONSTRUCTED",
+        sessionId = null,
+        deviceName = null,
+    )
