@@ -39,6 +39,11 @@
     <string name="onboarding_hc_permission_distance">Distance</string>
     <string name="onboarding_hc_permission_elevation_gained">Elevation Gained</string>
     <string name="onboarding_hc_permission_background">Background Data Access</string>
+    <string name="onboarding_hc_permission_total_calories">Total Calories Burned</string>
+    <string name="onboarding_hc_permission_respiratory_rate">Respiratory Rate</string>
+    <string name="onboarding_hc_permission_skin_temperature">Skin Temperature</string>
+    <string name="onboarding_hc_permission_height">Height</string>
+    <string name="onboarding_hc_permission_resting_heart_rate">Resting Heart Rate</string>
     <string name="onboarding_required_permissions_label">Required</string>
     <string name="onboarding_optional_permissions_label">Optional (dashboard cards will be hidden if not granted)</string>
     <string name="onboarding_missing_permissions_label">Missing permissions:</string>

@@ -1,0 +1,13 @@
+RED run before implementation:
+HealthConnectPermissionSetsTest > optionalPermissions_includeNewRecordTypes FAILED
+> Task :core:healthconnect:testDebugUnitTest FAILED
+BUILD FAILED in 12s
+rc=1
+
+GREEN run rc=1; manifest new-permission lines=10 (expect 10)
+BUILD FAILED in 1s
+
+GREEN rerun rc=0
+BUILD SUCCESSFUL in 45s
+
+merged manifest counts: READ_TOTAL_CALORIES_BURNED=2, READ_RESPIRATORY_RATE=2, READ_SKIN_TEMPERATURE=2, READ_HEIGHT=2, READ_RESTING_HEART_RATE=2

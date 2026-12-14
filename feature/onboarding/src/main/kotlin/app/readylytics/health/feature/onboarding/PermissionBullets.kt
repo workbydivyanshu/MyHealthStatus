@@ -17,9 +17,14 @@ import androidx.health.connect.client.records.ElevationGainedRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
+import androidx.health.connect.client.records.HeightRecord
 import androidx.health.connect.client.records.OxygenSaturationRecord
+import androidx.health.connect.client.records.RespiratoryRateRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord
+import androidx.health.connect.client.records.SkinTemperatureRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord
 import app.readylytics.health.core.designsystem.spacing
 
@@ -75,6 +80,17 @@ internal fun healthPermissionLabelRes(permission: String): Int? =
             BodyTemperatureRecord::class,
         ),
         -> R.string.onboarding_hc_permission_body_temperature
+        HealthPermission.getReadPermission(
+            TotalCaloriesBurnedRecord::class,
+        ),
+        -> R.string.onboarding_hc_permission_total_calories
+        HealthPermission.getReadPermission(RespiratoryRateRecord::class) ->
+            R.string.onboarding_hc_permission_respiratory_rate
+        HealthPermission.getReadPermission(SkinTemperatureRecord::class) ->
+            R.string.onboarding_hc_permission_skin_temperature
+        HealthPermission.getReadPermission(HeightRecord::class) -> R.string.onboarding_hc_permission_height
+        HealthPermission.getReadPermission(RestingHeartRateRecord::class) ->
+            R.string.onboarding_hc_permission_resting_heart_rate
         HealthPermission.PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND -> R.string.onboarding_hc_permission_background
         else -> null
     }

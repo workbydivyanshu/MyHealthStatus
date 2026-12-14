@@ -56,6 +56,22 @@ class HealthConnectPermissionSetsTest {
      * Routes are obtained per workout via `ExerciseRouteRequestContract`.
      */
     @Test
+    fun optionalPermissions_includeNewRecordTypes() {
+        val expected =
+            setOf(
+                "android.permission.health.READ_TOTAL_CALORIES_BURNED",
+                "android.permission.health.READ_RESPIRATORY_RATE",
+                "android.permission.health.READ_SKIN_TEMPERATURE",
+                "android.permission.health.READ_HEIGHT",
+                "android.permission.health.READ_RESTING_HEART_RATE",
+            )
+        assertTrue(
+            repo.optionalPermissions.containsAll(expected),
+            "Missing optional permissions: ${expected - repo.optionalPermissions}",
+        )
+    }
+
+    @Test
     fun exerciseRoutes_isNotRequestedThroughThePermissionSheet() {
         assertTrue(
             repo.allPermissions.none { it.endsWith("READ_EXERCISE_ROUTES") },

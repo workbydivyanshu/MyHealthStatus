@@ -10,10 +10,15 @@ import androidx.health.connect.client.records.ElevationGainedRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
+import androidx.health.connect.client.records.HeightRecord
 import androidx.health.connect.client.records.OxygenSaturationRecord
+import androidx.health.connect.client.records.RespiratoryRateRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord
+import androidx.health.connect.client.records.SkinTemperatureRecord
 import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.Vo2MaxRecord
 import androidx.health.connect.client.records.WeightRecord
 import app.readylytics.health.core.healthconnect.BuildConfig
@@ -69,6 +74,11 @@ class HealthConnectPermissionGateway
                 HealthPermission.getReadPermission(DistanceRecord::class),
                 HealthPermission.getReadPermission(ElevationGainedRecord::class),
                 HealthPermission.getReadPermission(Vo2MaxRecord::class),
+                HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class),
+                HealthPermission.getReadPermission(RespiratoryRateRecord::class),
+                HealthPermission.getReadPermission(SkinTemperatureRecord::class),
+                HealthPermission.getReadPermission(HeightRecord::class),
+                HealthPermission.getReadPermission(RestingHeartRateRecord::class),
                 // READ_EXERCISE_ROUTES is deliberately absent. Health Connect does not expose routes
                 // in the bulk data-type permission sheet -- it lives under "Additional access"
                 // (alongside background and past-data access) as a tri-state Always allow / Ask every
