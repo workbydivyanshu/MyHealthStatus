@@ -292,7 +292,16 @@ class FinalSummaryAssembler @Inject constructor(
                 base = base,
                 calibHrvBaseline = calibHrvBaseline,
                 rhrBaselineValue = inputs.context.initialBaselines.rhrBaselineValue,
-                prefs = inputs.context.prefs,
+                context =
+                    UncalibratedScoringContext(
+                        targetDate = inputs.context.targetDate,
+                        zoneId = inputs.context.zoneId,
+                        nextDayMidnightMs = inputs.context.nextDayMidnightMs,
+                        dailyTrimpRaw = inputs.dailyTrimpRaw,
+                        trimpEverydayHr = inputs.trimpEverydayHr,
+                        prefetchedSessions = inputs.baselineContext?.sessions,
+                        prefs = inputs.context.prefs,
+                    ),
             )
         } else {
             readinessSummaryCoordinator.computeCalibratedSummary(

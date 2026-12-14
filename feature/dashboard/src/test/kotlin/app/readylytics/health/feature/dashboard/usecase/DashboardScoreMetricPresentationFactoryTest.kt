@@ -93,7 +93,7 @@ class DashboardScoreMetricPresentationFactoryTest {
         val summary =
             DailySummary(
                 date = LocalDate.of(2026, 11, 5),
-                sleepScore = null,
+                sleepScore = 83f,
                 sleepDurationMinutes = 542,
                 isCalibrating = true,
             )
@@ -107,7 +107,8 @@ class DashboardScoreMetricPresentationFactoryTest {
                 scoreMaximumText = "100",
             )
 
-        assertEquals("Calibrating", cards[CardId.SLEEP_SCORE]?.secondaryText)
+        assertEquals("83", cards[CardId.SLEEP_SCORE]?.valueText)
+        assertEquals(null, cards[CardId.SLEEP_SCORE]?.secondaryText)
         assertEquals("Calibrating", cards[CardId.READINESS]?.secondaryText)
         assertEquals("Calibrating", cards[CardId.TRAINING_READINESS]?.secondaryText)
     }

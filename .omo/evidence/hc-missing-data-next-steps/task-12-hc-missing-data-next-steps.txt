@@ -1,0 +1,63 @@
+RED run (new signature + behavior do not exist yet):
+> Task :core:database:compileDebugUnitTestKotlin FAILED
+BUILD FAILED in 2s
+rc=1
+
+GREEN attempt rc=1
+> Task :core:database:detekt FAILED
+/home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:146:47: The function computeUncalibratedSummary(base: ReadinessBaseInputs, calibHrvBaseline: Int?, rhrBaselineValue: Float, prefs: UserPreferences, targetDate: LocalDate, zoneId: ZoneId, nextDayMidnightMs: Long, dailyTrimpRaw: Float, trimpEverydayHr: Float, prefetchedSessions: List<app.readylytics.health.core.model.domain.model.SleepSession>?) has too many parameters. The current threshold is set to 8. [LongParameterList]
+BUILD FAILED in 5s
+
+ATTEMPT2 rc=1
+> Task :core:database:detekt FAILED
+BUILD FAILED in 5s
+
+ATTEMPT3 rc=1
+> Task :core:database:detekt FAILED
+BUILD FAILED in 3s
+
+ATTEMPT4 rc=1
+> Task :core:database:compileDebugKotlin FAILED
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:171:17 Argument type mismatch: actual type is 'ComputeSleepMetricsUseCase', but 'ReadinessBaseInputs' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:172:17 Argument type mismatch: actual type is 'ReadinessBaseInputs', but 'SleepSessionEntity' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:173:17 Argument type mismatch: actual type is 'SleepSessionEntity', but 'UncalibratedScoringContext' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:174:17 Argument type mismatch: actual type is 'UncalibratedScoringContext', but 'Int?' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:175:17 Argument type mismatch: actual type is 'Int?', but 'Float' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:176:17 Argument type mismatch: actual type is 'Float', but 'DailySummary' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:177:17 Too many arguments for 'suspend fun applyImmediateScores(base: ReadinessBaseInputs, session: SleepSessionEntity, context: UncalibratedScoringContext, calibHrvBaseline: Int?, rhrBaselineValue: Float, uncalibrated: DailySummary): DailySummary'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:238:17 Argument type mismatch: actual type is 'ComputeSleepMetricsUseCase', but 'ReadinessBaseInputs' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:239:17 Argument type mismatch: actual type is 'ReadinessBaseInputs', but 'SleepSessionEntity' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:240:17 Argument type mismatch: actual type is 'SleepSessionEntity?', but 'UncalibratedScoringContext' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:241:17 Function invocation 'context(...)' expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:241:17 None of the following candidates is applicable:
+fun <A, B, C, D, E, R> context(a: A, b: B, c: C, d: D, e: E, block: context(A, B, C, D, E) () -> R): R:
+fun <A, B, C, D, E, F, R> context(a: A, b: B, c: C, d: D, e: E, f: F, block: context(A, B, C, D, E, F) () -> R): R:
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:241:17 No value passed for parameter 'block'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:242:17 Argument type mismatch: actual type is 'Int?', but 'Float' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:243:17 Argument type mismatch: actual type is 'Float', but 'DailySummary' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:244:17 Too many arguments for 'suspend fun applyImmediateScores(base: ReadinessBaseInputs, session: SleepSessionEntity, context: UncalibratedScoringContext, calibHrvBaseline: Int?, rhrBaselineValue: Float, uncalibrated: DailySummary): DailySummary'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:436:13 Unresolved reference 'computeSleepMetricsUseCase'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:454:15 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:455:28 Unresolved reference 'sleepScore'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:457:37 Unresolved reference 'sleepScore' on receiver of type 'Any'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:458:42 Unresolved reference 'readinessResult' on receiver of type 'Any'.
+BUILD FAILED in 2s
+
+ATTEMPT5 rc=1
+> Task :core:database:compileDebugKotlin FAILED
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:240:17 Argument type mismatch: actual type is 'SleepSessionEntity?', but 'SleepSessionEntity' was expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:241:17 Function invocation 'context(...)' expected.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:241:17 None of the following candidates is applicable:
+fun <A, B, C, D, E, R> context(a: A, b: B, c: C, d: D, e: E, block: context(A, B, C, D, E) () -> R): R:
+fun <A, B, C, D, E, F, R> context(a: A, b: B, c: C, d: D, e: E, f: F, block: context(A, B, C, D, E, F) () -> R): R:
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/main/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinator.kt:241:17 No value passed for parameter 'block'.
+BUILD FAILED in 2s
+
+ATTEMPT6 rc=1
+> Task :core:database:compileDebugUnitTestKotlin FAILED
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinatorImmediateScoresTest.kt:3:56 Unresolved reference 'ScoringDayDataLoader'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/repository/ReadinessSummaryCoordinatorImmediateScoresTest.kt:51:66 No parameter with name 'sRest' found.
+BUILD FAILED in 3s
+
+ATTEMPT7 rc=0
+BUILD SUCCESSFUL in 6s

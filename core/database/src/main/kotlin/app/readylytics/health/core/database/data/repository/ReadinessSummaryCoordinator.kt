@@ -147,7 +147,7 @@ class ReadinessSummaryCoordinator
             base: ReadinessBaseInputs,
             calibHrvBaseline: Int?,
             rhrBaselineValue: Float,
-            prefs: UserPreferences,
+            context: UncalibratedScoringContext,
         ): DailySummary {
             if (base.session == null) {
                 return assembleDailySummaryUseCase.assembleUncalibrated(
@@ -159,14 +159,40 @@ class ReadinessSummaryCoordinator
                     rhrBaselineValue = rhrBaselineValue,
                 ).withAbsentSleepDiagnostics()
             }
+            val uncalibrated =
+                assembleUncalibratedWithSession(
+                    base = base,
+                    session = base.session,
+                    calibHrvBaseline = calibHrvBaseline,
+                    rhrBaselineValue = rhrBaselineValue,
+                    prefs = context.prefs,
+                )
+            return applyImmediateScores(
+                computeSleepMetricsUseCase,
+                base,
+                base.session,
+                context,
+                calibHrvBaseline,
+                rhrBaselineValue,
+                uncalibrated,
+            )
+        }
+
+        private suspend fun assembleUncalibratedWithSession(
+            base: ReadinessBaseInputs,
+            session: SleepSessionEntity,
+            calibHrvBaseline: Int?,
+            rhrBaselineValue: Float,
+            prefs: UserPreferences,
+        ): DailySummary {
             val hrvValues = if (base.currentSessionIds.size <= 1) {
-                scoringHistoryRepository.getSleepRmssdForSession(base.session.id)
+                scoringHistoryRepository.getSleepRmssdForSession(session.id)
             } else {
                 scoringHistoryRepository.getSleepRmssdForSessionsMap(base.currentSessionIds.toList()).values.flatten()
             }
             val avgHrv = if (hrvValues.isNotEmpty()) (hrvValues.sum() / hrvValues.size).toInt() else null
             val sleepHrSamples = if (base.currentSessionIds.size <= 1) {
-                scoringHistoryRepository.getSleepHrSamplesForSession(base.session.id)
+                scoringHistoryRepository.getSleepHrSamplesForSession(session.id)
             } else {
                 scoringHistoryRepository.getSleepHrProjectionForSessions(base.currentSessionIds.toList())
                     .map { it.beatsPerMinute }
@@ -182,31 +208,33 @@ class ReadinessSummaryCoordinator
                 null
             }
             val deepSleepPercent =
-                if (base.session.durationMinutes > 0) {
-                    base.session.deepSleepMinutes / base.session.durationMinutes.toFloat() * 100f
+                if (session.durationMinutes > 0) {
+                    session.deepSleepMinutes / session.durationMinutes.toFloat() * 100f
                 } else {
                     null
                 }
             val remSleepPercent =
-                if (base.session.durationMinutes > 0) {
-                    base.session.remSleepMinutes / base.session.durationMinutes.toFloat() * 100f
+                if (session.durationMinutes > 0) {
+                    session.remSleepMinutes / session.durationMinutes.toFloat() * 100f
                 } else {
                     null
                 }
 
-            return assembleDailySummaryUseCase.assembleUncalibrated(
-                baseSummary = base.baseSummary,
-                hasSession = true,
-                avgSpo2 = base.avgSpo2,
-                avgBodyTemp = base.avgBodyTemp,
-                calibHrvBaseline = calibHrvBaseline,
-                rhrBaselineValue = rhrBaselineValue,
-                nocturnalHrv = avgHrv,
-                restingHeartRate = avgRhr,
-                sleepDurationMinutes = base.session.durationMinutes,
-                deepSleepPercent = deepSleepPercent,
-                remSleepPercent = remSleepPercent,
-            )
+            val uncalibrated =
+                assembleDailySummaryUseCase.assembleUncalibrated(
+                    baseSummary = base.baseSummary,
+                    hasSession = true,
+                    avgSpo2 = base.avgSpo2,
+                    avgBodyTemp = base.avgBodyTemp,
+                    calibHrvBaseline = calibHrvBaseline,
+                    rhrBaselineValue = rhrBaselineValue,
+                    nocturnalHrv = avgHrv,
+                    restingHeartRate = avgRhr,
+                    sleepDurationMinutes = session.durationMinutes,
+                    deepSleepPercent = deepSleepPercent,
+                    remSleepPercent = remSleepPercent,
+                )
+            return uncalibrated
         }
 
         private suspend fun resolveTrimpSeries(
@@ -383,6 +411,50 @@ private fun fallbackCoreRecoveryInput(session: SleepSessionEntity): CoreRecovery
         previousCoreEndZoneOffsetSeconds = null,
     )
 
+    /**
+     * Scores are shown from the first scored night (owner policy): run the same scorer the
+     * calibrated path uses and persist its already-computed scores, while keeping every
+     * uncalibrated field (including isCalibrating) untouched.
+     */
+    private suspend fun applyImmediateScores(
+        computeSleepMetricsUseCase: ComputeSleepMetricsUseCase,
+        base: ReadinessBaseInputs,
+        session: SleepSessionEntity,
+        context: UncalibratedScoringContext,
+        calibHrvBaseline: Int?,
+        rhrBaselineValue: Float,
+        uncalibrated: DailySummary,
+    ): DailySummary {
+        val scored =
+            computeSleepMetricsUseCase(
+                SleepMetricsRequest(
+                    session = SleepSessionMapper.toDomain(session),
+                    core = base.coreRecoveryInput ?: fallbackCoreRecoveryInput(session),
+                    dayMidnight = context.targetDate.atStartOfDay(context.zoneId).toInstant(),
+                    targetDate = context.targetDate,
+                    prefs = context.prefs,
+                    summary = base.baseSummary.copy(hrvBaseline = calibHrvBaseline),
+                    loadScore = context.dailyTrimpRaw,
+                    loadScoreEverydayHr = context.trimpEverydayHr,
+                    zoneId = context.zoneId,
+                    rhrBaselineValue = rhrBaselineValue,
+                    dayEndMs = context.nextDayMidnightMs,
+                    currentSessionIds = base.currentSessionIds,
+                    prefetchedSessions = context.prefetchedSessions,
+                    architectureDurationMinutes =
+                        base.architectureDurationMinutes ?: session.durationMinutes,
+                ),
+            ).getOrNull()
+        return if (scored?.sleepScore != null) {
+            uncalibrated.copy(
+                sleepScore = scored.sleepScore,
+                readinessResult = scored.readinessResult,
+            )
+        } else {
+            uncalibrated
+        }
+    }
+
 data class ReadinessBaseInputs(
     val session: SleepSessionEntity?,
     val currentSessionIds: Set<String>,
@@ -391,6 +463,16 @@ data class ReadinessBaseInputs(
     val avgBodyTemp: Float?,
     val coreRecoveryInput: CoreRecoveryInput? = null,
     val architectureDurationMinutes: Int? = null,
+)
+
+data class UncalibratedScoringContext(
+    val targetDate: LocalDate,
+    val zoneId: ZoneId,
+    val nextDayMidnightMs: Long,
+    val dailyTrimpRaw: Float,
+    val trimpEverydayHr: Float,
+    val prefetchedSessions: List<app.readylytics.health.core.model.domain.model.SleepSession>?,
+    val prefs: UserPreferences,
 )
 
 data class CalibratedScoringContext(
