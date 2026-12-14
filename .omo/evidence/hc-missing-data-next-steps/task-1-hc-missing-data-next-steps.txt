@@ -1,0 +1,144 @@
+RED run (Migration23To24 does not exist yet):
+> Task :core:database:compileDebugUnitTestKotlin FAILED
+BUILD FAILED in 6s
+rc=1
+
+GREEN attempt rc=1
+> Task :core:database-schema:detekt FAILED
+> Task :core:database:detekt FAILED
+BUILD FAILED in 15s
+
+ATTEMPT rc=1
+> Task :core:database-schema:detekt FAILED
+BUILD FAILED in 1s
+
+ATTEMPT2 rc=1
+> Task :core:database:compileDebugUnitTestKotlin FAILED
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:52:17 No value passed for parameter 'dailySummaryDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:52:17 No value passed for parameter 'transactionRunner'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:52:17 No value passed for parameter 'vo2MaxRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:52:17 No value passed for parameter 'scanTypeStateDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:52:17 No value passed for parameter 'clock'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:56:29 No parameter with name 'sleepStageDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:56:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:57:29 No parameter with name 'heartRateDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:58:29 No parameter with name 'hrvDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:58:38 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:59:29 No parameter with name 'workoutDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:59:42 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:60:29 No parameter with name 'workoutRoutePointDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:60:52 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:61:29 No parameter with name 'weightRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:61:47 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:62:29 No parameter with name 'bodyFatRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:62:48 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:63:29 No parameter with name 'bloodPressureRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:63:54 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:64:29 No parameter with name 'oxygenSaturationRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:64:57 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:65:29 No parameter with name 'bodyTemperatureRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:65:56 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:66:29 No parameter with name 'stepRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:66:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:67:29 No parameter with name 'sourceRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:67:47 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:68:29 No parameter with name 'minuteBucketMaintenanceDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:68:58 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:69:29 No parameter with name 'totalCaloriesBurnedRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:69:60 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:70:29 No parameter with name 'respiratoryRateRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:70:56 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:71:29 No parameter with name 'skinTemperatureRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:71:56 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:72:29 No parameter with name 'heightRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:72:47 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:73:29 No parameter with name 'restingHeartRateRecordDao' found.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:73:57 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:74:26 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:75:21 Unresolved reference 'dailySummaryDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:75:39 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:75:70 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:76:21 'val' cannot be reassigned.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:76:58 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:77:21 Unresolved reference 'vo2MaxRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:77:39 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:77:69 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:78:21 Unresolved reference 'scanTypeStateDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:78:40 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:78:75 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:79:21 Unresolved reference 'clock'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:79:45 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:80:17 Syntax error: Expecting an element.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:466:17 No value passed for parameter 'totalCaloriesBurnedRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:466:17 No value passed for parameter 'respiratoryRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:466:17 No value passed for parameter 'skinTemperatureRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:466:17 No value passed for parameter 'heightRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:466:17 No value passed for parameter 'restingHeartRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'heartRateDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'hrvDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'workoutDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'workoutRoutePointDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'weightRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'bodyFatRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'bloodPressureRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'oxygenSaturationRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'bodyTemperatureRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'stepRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'sourceRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'minuteBucketMaintenanceDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'totalCaloriesBurnedRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'respiratoryRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'skinTemperatureRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'heightRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:509:9 No value passed for parameter 'restingHeartRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/PersistenceBatchingTest.kt:512:1 Syntax error: Expecting an argument.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:89:56 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:90:52 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:91:52 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:92:43 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:93:53 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:497:17 No value passed for parameter 'totalCaloriesBurnedRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:497:17 No value passed for parameter 'respiratoryRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:497:17 No value passed for parameter 'skinTemperatureRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:497:17 No value passed for parameter 'heightRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:497:17 No value passed for parameter 'restingHeartRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:608:25 No value passed for parameter 'totalCaloriesBurnedRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:608:25 No value passed for parameter 'respiratoryRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:608:25 No value passed for parameter 'skinTemperatureRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:608:25 No value passed for parameter 'heightRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:608:25 No value passed for parameter 'restingHeartRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:76:52 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:76:62 Unresolved reference 'totalCaloriesBurnedRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:77:48 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:77:58 Unresolved reference 'respiratoryRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:78:48 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:78:58 Unresolved reference 'skinTemperatureRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:79:39 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:79:49 Unresolved reference 'heightRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:80:49 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RoomHealthIngestionStoreZoneTest.kt:80:59 Unresolved reference 'restingHeartRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:101:56 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:102:52 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:103:52 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:104:43 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:105:53 Unresolved reference 'mockk'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:480:25 No value passed for parameter 'totalCaloriesBurnedRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:480:25 No value passed for parameter 'respiratoryRateRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:480:25 No value passed for parameter 'skinTemperatureRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:480:25 No value passed for parameter 'heightRecordDao'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/SelectedSourcePrunerImplTest.kt:480:25 No value passed for parameter 'restingHeartRateRecordDao'.
+BUILD FAILED in 15s
+
+ATTEMPT3 rc=1
+> Task :core:database:compileDebugUnitTestKotlin FAILED
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:495:9 No value passed for parameter 'newRecordDaos'.
+e: file:///home/whocares/MyHealthStatus-wt/hc-missing-data-next-steps-w1/core/database/src/test/kotlin/app/readylytics/health/core/database/data/local/RetentionCleanupTest.kt:606:17 No value passed for parameter 'newRecordDaos'.
+BUILD FAILED in 23s
+
+ATTEMPT4 rc=1
+Migration23To24Test > migrationCreatesNewTablesAndPreservesExistingRows FAILED
+> Task :core:database:testDebugUnitTest FAILED
+BUILD FAILED in 23s
+
+ATTEMPT5 rc=0
+BUILD SUCCESSFUL in 15s

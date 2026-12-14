@@ -26,6 +26,11 @@ import app.readylytics.health.core.databaseschema.data.local.dao.SleepSessionDao
 import app.readylytics.health.core.databaseschema.data.local.dao.SleepStageDao
 import app.readylytics.health.core.databaseschema.data.local.dao.SourceRecordDao
 import app.readylytics.health.core.databaseschema.data.local.dao.StepRecordDao
+import app.readylytics.health.core.databaseschema.data.local.dao.HeightRecordDao
+import app.readylytics.health.core.databaseschema.data.local.dao.RespiratoryRateRecordDao
+import app.readylytics.health.core.databaseschema.data.local.dao.RestingHeartRateRecordDao
+import app.readylytics.health.core.databaseschema.data.local.dao.SkinTemperatureRecordDao
+import app.readylytics.health.core.databaseschema.data.local.dao.TotalCaloriesBurnedRecordDao
 import app.readylytics.health.core.databaseschema.data.local.dao.Vo2MaxRecordDao
 import app.readylytics.health.core.databaseschema.data.local.dao.WeightRecordDao
 import app.readylytics.health.core.databaseschema.data.local.dao.WorkoutDao
@@ -52,6 +57,11 @@ import app.readylytics.health.core.databaseschema.data.local.entity.SleepStageEn
 import app.readylytics.health.core.databaseschema.data.local.entity.StagedHeartRateEntity
 import app.readylytics.health.core.databaseschema.data.local.entity.StagedSourceMetadataEntity
 import app.readylytics.health.core.databaseschema.data.local.entity.StepRecordEntity
+import app.readylytics.health.core.databaseschema.data.local.entity.HeightRecordEntity
+import app.readylytics.health.core.databaseschema.data.local.entity.RespiratoryRateRecordEntity
+import app.readylytics.health.core.databaseschema.data.local.entity.RestingHeartRateRecordEntity
+import app.readylytics.health.core.databaseschema.data.local.entity.SkinTemperatureRecordEntity
+import app.readylytics.health.core.databaseschema.data.local.entity.TotalCaloriesBurnedRecordEntity
 import app.readylytics.health.core.databaseschema.data.local.entity.Vo2MaxRecordEntity
 import app.readylytics.health.core.databaseschema.data.local.entity.WeightRecordEntity
 import app.readylytics.health.core.databaseschema.data.local.entity.WorkoutRecordEntity
@@ -77,6 +87,11 @@ import app.readylytics.health.core.databaseschema.data.local.entity.WorkoutRoute
         HrMinuteBucketEntity::class,
         WorkoutRoutePointEntity::class,
         Vo2MaxRecordEntity::class,
+        TotalCaloriesBurnedRecordEntity::class,
+        RespiratoryRateRecordEntity::class,
+        SkinTemperatureRecordEntity::class,
+        HeightRecordEntity::class,
+        RestingHeartRateRecordEntity::class,
         DirtyRangeEntity::class,
         HealthMutationStateEntity::class,
         MinuteCoverageEntity::class,
@@ -131,6 +146,16 @@ abstract class HealthDatabase : RoomDatabase() {
 
     abstract fun vo2MaxRecordDao(): Vo2MaxRecordDao
 
+    abstract fun totalCaloriesBurnedRecordDao(): TotalCaloriesBurnedRecordDao
+
+    abstract fun respiratoryRateRecordDao(): RespiratoryRateRecordDao
+
+    abstract fun skinTemperatureRecordDao(): SkinTemperatureRecordDao
+
+    abstract fun heightRecordDao(): HeightRecordDao
+
+    abstract fun restingHeartRateRecordDao(): RestingHeartRateRecordDao
+
     abstract fun dirtyRangeDao(): DirtyRangeDao
 
     abstract fun healthMutationStateDao(): HealthMutationStateDao
@@ -148,6 +173,6 @@ abstract class HealthDatabase : RoomDatabase() {
     abstract fun scanTypeStateDao(): ScanTypeStateDao
 
     companion object {
-        const val DATABASE_VERSION = 23
+        const val DATABASE_VERSION = 24
     }
 }

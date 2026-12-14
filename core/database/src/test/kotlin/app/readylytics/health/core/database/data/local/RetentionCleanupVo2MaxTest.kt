@@ -29,6 +29,7 @@ class RetentionCleanupVo2MaxTest {
                 daos = mockk(relaxed = true),
                 dailySummaryDao = mockk(relaxed = true),
                 vo2MaxRecordDao = vo2MaxRecordDao,
+                newRecordDaos = mockk(relaxed = true),
             )
 
         cleanup.deleteBefore(

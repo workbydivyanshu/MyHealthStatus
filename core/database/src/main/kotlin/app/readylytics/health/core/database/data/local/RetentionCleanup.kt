@@ -26,6 +26,7 @@ class RetentionCleanup
         private val daos: HealthRecordDaos,
         private val dailySummaryDao: DailySummaryDao,
         private val vo2MaxRecordDao: Vo2MaxRecordDao,
+        private val newRecordDaos: NewRecordDaos,
         private val coordinator: HealthMutationCoordinator,
     ) {
         suspend fun deleteBefore(
@@ -90,7 +91,12 @@ class RetentionCleanup
                 daos.oxygenSaturationRecordDao.deleteBeforeTimestamp(cutoffMs) +
                 daos.bodyTemperatureRecordDao.deleteBeforeTimestamp(cutoffMs) +
                 daos.stepRecordDao.deleteBeforeTimestamp(cutoffMs) +
-                vo2MaxRecordDao.deleteBefore(cutoffMs)
+                vo2MaxRecordDao.deleteBefore(cutoffMs) +
+                newRecordDaos.totalCaloriesBurnedRecordDao.deleteBeforeTimestamp(cutoffMs) +
+                newRecordDaos.respiratoryRateRecordDao.deleteBeforeTimestamp(cutoffMs) +
+                newRecordDaos.skinTemperatureRecordDao.deleteBeforeTimestamp(cutoffMs) +
+                newRecordDaos.heightRecordDao.deleteBeforeTimestamp(cutoffMs) +
+                newRecordDaos.restingHeartRateRecordDao.deleteBeforeTimestamp(cutoffMs)
 
         private suspend fun deleteInBatches(deleteBatch: suspend (limit: Int) -> Int) {
             while (true) {

@@ -135,6 +135,13 @@ class WarmMutationRegressionTest {
                 daos = daos,
                 dailySummaryDao = database.dailySummaryDao(),
                 vo2MaxRecordDao = database.vo2MaxRecordDao(),
+                newRecordDaos = NewRecordDaos(
+                    totalCaloriesBurnedRecordDao = database.totalCaloriesBurnedRecordDao(),
+                    respiratoryRateRecordDao = database.respiratoryRateRecordDao(),
+                    skinTemperatureRecordDao = database.skinTemperatureRecordDao(),
+                    heightRecordDao = database.heightRecordDao(),
+                    restingHeartRateRecordDao = database.restingHeartRateRecordDao(),
+                ),
             ).deleteBefore(
                 120_000L,
                 ScoringRunContext.capture(UserPreferences(), Instant.parse("2026-08-31T12:00:00Z")),

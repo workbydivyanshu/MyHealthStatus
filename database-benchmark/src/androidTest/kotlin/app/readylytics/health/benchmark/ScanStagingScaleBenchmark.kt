@@ -1,5 +1,6 @@
 package app.readylytics.health.benchmark
 
+import app.readylytics.health.core.database.data.local.NewRecordDaos
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.core.app.ApplicationProvider
@@ -394,6 +395,13 @@ class ScanStagingScaleBenchmark {
                 daos = daos,
                 dailySummaryDao = db.dailySummaryDao(),
                 vo2MaxRecordDao = db.vo2MaxRecordDao(),
+                newRecordDaos = NewRecordDaos(
+                    totalCaloriesBurnedRecordDao = db.totalCaloriesBurnedRecordDao(),
+                    respiratoryRateRecordDao = db.respiratoryRateRecordDao(),
+                    skinTemperatureRecordDao = db.skinTemperatureRecordDao(),
+                    heightRecordDao = db.heightRecordDao(),
+                    restingHeartRateRecordDao = db.restingHeartRateRecordDao(),
+                ),
             )
         // cutoffMs = 0 deletes no raw rows (every fixture timestamp here is > 0) -- this call
         // exercises only RetentionCleanup's trailing source-metadata GC pass, which is the real

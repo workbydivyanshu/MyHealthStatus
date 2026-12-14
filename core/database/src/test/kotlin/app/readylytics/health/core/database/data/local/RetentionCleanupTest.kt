@@ -89,6 +89,13 @@ class RetentionCleanupTest {
                     ),
                 dailySummaryDao = dailySummaryDao,
                 vo2MaxRecordDao = vo2MaxDao,
+                newRecordDaos = NewRecordDaos(
+                    totalCaloriesBurnedRecordDao = database.totalCaloriesBurnedRecordDao(),
+                    respiratoryRateRecordDao = database.respiratoryRateRecordDao(),
+                    skinTemperatureRecordDao = database.skinTemperatureRecordDao(),
+                    heightRecordDao = database.heightRecordDao(),
+                    restingHeartRateRecordDao = database.restingHeartRateRecordDao(),
+                ),
             )
     }
 
@@ -507,6 +514,13 @@ class RetentionCleanupTest {
                 ),
             dailySummaryDao = dailySummaryDao,
             vo2MaxRecordDao = vo2MaxDao,
+            newRecordDaos = NewRecordDaos(
+                totalCaloriesBurnedRecordDao = database.totalCaloriesBurnedRecordDao(),
+                respiratoryRateRecordDao = database.respiratoryRateRecordDao(),
+                skinTemperatureRecordDao = database.skinTemperatureRecordDao(),
+                heightRecordDao = database.heightRecordDao(),
+                restingHeartRateRecordDao = database.restingHeartRateRecordDao(),
+            ),
         )
 
     private suspend fun seedSingleHrHrvAndOldWorkout(cutoffMs: Long) {
@@ -618,6 +632,13 @@ class RetentionCleanupTest {
                         ),
                     dailySummaryDao = dailySummaryDao,
                     vo2MaxRecordDao = vo2MaxDao,
+                    newRecordDaos = NewRecordDaos(
+                        totalCaloriesBurnedRecordDao = database.totalCaloriesBurnedRecordDao(),
+                        respiratoryRateRecordDao = database.respiratoryRateRecordDao(),
+                        skinTemperatureRecordDao = database.skinTemperatureRecordDao(),
+                        heightRecordDao = database.heightRecordDao(),
+                        restingHeartRateRecordDao = database.restingHeartRateRecordDao(),
+                    ),
                 )
             val runContext =
                 ScoringRunContext.capture(

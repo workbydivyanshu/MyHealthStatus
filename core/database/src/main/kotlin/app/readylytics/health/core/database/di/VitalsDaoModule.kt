@@ -45,4 +45,9 @@ object VitalsDaoModule {
 
     @Provides
     fun provideStepRecordDao(db: HealthDatabase): StepRecordDao = db.stepRecordDao()
+
+
+
+
+
 }
