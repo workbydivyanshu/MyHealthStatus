@@ -81,7 +81,15 @@ fun buildSleepTopCardDataMap(
                             formatRoundedScoreDelta(
                                 currentRounded = uiState.latestMetrics?.sleepScoreRounded,
                                 previousRounded = uiState.yesterdaySleepScoreRounded,
-                            ).resolveOrNull(),
+                            ).resolveOrNull()
+                                ?: if (
+                                    uiState.latestSummary?.isCalibrating == true &&
+                                    uiState.latestSummary?.sleepScore == null
+                                ) {
+                                    stringResource(CoreUiR.string.metric_status_calibrating)
+                                } else {
+                                    null
+                                },
                         tooltipDescription = stringResource(CoreUiR.string.tooltip_sleep_score),
                         supportedModes = supportedModes(SleepCardCatalog.topCardSpec(config.cardId)),
                         requestedMode = SleepCardCatalog.requestedTopCardMode(config).toUniversalMode(),

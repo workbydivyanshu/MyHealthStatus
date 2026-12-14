@@ -13,6 +13,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
+import app.readylytics.health.core.ui.R as CoreUiR
 
 class DashboardScoreMetricPresentationFactoryTest {
     private lateinit var resourceProvider: ResourceProvider
@@ -84,6 +85,31 @@ class DashboardScoreMetricPresentationFactoryTest {
         assertNotNull(cards[CardId.READINESS])
         assertNotNull(cards[CardId.TRAINING_READINESS])
         assertNotNull(cards[CardId.STRAIN_RATIO])
+    }
+
+    @Test
+    fun `score cards show calibrating secondary text while summary is calibrating`() {
+        every { resourceProvider.getString(CoreUiR.string.metric_status_calibrating) } returns "Calibrating"
+        val summary =
+            DailySummary(
+                date = LocalDate.of(2026, 11, 5),
+                sleepScore = null,
+                sleepDurationMinutes = 542,
+                isCalibrating = true,
+            )
+        val preferences = UserPreferences()
+        val cards =
+            factory.build(
+                summary = summary,
+                metrics = DailyMetricsMapper.toMetrics(summary, preferences),
+                preferences = preferences,
+                unavailableValueText = "—",
+                scoreMaximumText = "100",
+            )
+
+        assertEquals("Calibrating", cards[CardId.SLEEP_SCORE]?.secondaryText)
+        assertEquals("Calibrating", cards[CardId.READINESS]?.secondaryText)
+        assertEquals("Calibrating", cards[CardId.TRAINING_READINESS]?.secondaryText)
     }
 
     @Test

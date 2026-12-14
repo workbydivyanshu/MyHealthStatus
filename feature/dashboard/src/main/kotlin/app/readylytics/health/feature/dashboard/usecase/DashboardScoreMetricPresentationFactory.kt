@@ -49,6 +49,16 @@ class DashboardScoreMetricPresentationFactory
                     strainRatioPresentation(metrics, unavailableValueText, todayStrainIncrease),
             )
 
+        private fun calibratingSecondaryText(
+            summary: DailySummary?,
+            score: Float?,
+        ): String? =
+            if (summary?.isCalibrating == true && score == null) {
+                helpers.classificationText(MetricStatus.CALIBRATING)
+            } else {
+                null
+            }
+
         private fun sleepScorePresentation(
             summary: DailySummary?,
             metrics: DailyMetrics?,
@@ -73,7 +83,7 @@ class DashboardScoreMetricPresentationFactory
                 title = title,
                 valueText = valueText,
                 unitText = "",
-                secondaryText = null,
+                secondaryText = calibratingSecondaryText(summary, summary?.sleepScore),
                 status = status,
                 tooltip = resourceProvider.getString(CoreUiR.string.tooltip_sleep_score),
                 accessibilityDescription = description,
@@ -110,7 +120,7 @@ class DashboardScoreMetricPresentationFactory
                 title = title,
                 valueText = valueText,
                 unitText = "",
-                secondaryText = null,
+                secondaryText = calibratingSecondaryText(summary, readinessScore),
                 status = status,
                 tooltip = resourceProvider.getString(CoreUiR.string.tooltip_readiness),
                 accessibilityDescription = description,
@@ -149,7 +159,7 @@ class DashboardScoreMetricPresentationFactory
                 title = title,
                 valueText = valueText,
                 unitText = "",
-                secondaryText = null,
+                secondaryText = calibratingSecondaryText(summary, trainingReadinessScore),
                 status = status,
                 tooltip = resourceProvider.getString(CoreUiR.string.tooltip_training_readiness),
                 accessibilityDescription = description,
